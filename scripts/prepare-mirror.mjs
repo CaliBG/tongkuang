@@ -52,10 +52,6 @@ for (const [tag, release] of releases) {
   await writeFile(join(site, 'downloads', tag, 'release-notes.html'), html);
 }
 await writeFile(join(site, 'downloads.json'), JSON.stringify(manifest, null, 2) + '\n');
-// The mirror must not fetch its social preview from GitHub. A known production
-// URL can replace this site-relative image after the first deployment.
-const index = await readFile(join(site, 'index.html'), 'utf8');
-await writeFile(join(site, 'index.html'), index.replace('https://calibg.github.io/tongkuang/assets/icon.png', 'assets/icon.png'));
 // Preserve public/_headers copied by Vite, including the performance policy.
 await writeFile(join(output, 'verification.json'), JSON.stringify({createdAt:new Date().toISOString(), deployed:false, mainlandNetworkVerified:false, files: files.map(({source,...file}) => file)}, null, 2) + '\n');
 console.log(`Mirror ready: ${site}`);
